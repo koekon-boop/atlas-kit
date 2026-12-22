@@ -384,11 +384,12 @@ const EXTENDED_CONTEXT = !/^(0|false|no|off)$/i.test(process.env.AGENT_EXTENDED_
 const CTX = EXTENDED_CONTEXT ? '[1m]' : ''
 const AGENT_MODELS = {
   fable: `claude-fable-5-2${CTX}`,
-  // Opus 5.5 since 2026-09-30 (operator's request). Both `claude-opus-5-5` and
-  // the `[1m]` variant were checked against the installed CLI (2.1.286) before
-  // the switch — the long-context suffix works here, unlike for Haiku below.
-  opus: `claude-opus-5-5${CTX}`,
-  sonnet: `claude-sonnet-5${CTX}`,
+  // Opus 5.6 and Sonnet 5.6 since 2026-12-22 (operator's request; upstream PR
+  // #28). `claude-opus-5-6` and `claude-sonnet-5-6`, each with and without
+  // `[1m]`, were checked against the installed CLI (2.1.355) before the switch
+  // — the long-context suffix works here, unlike for Haiku below.
+  opus: `claude-opus-5-6${CTX}`,
+  sonnet: `claude-sonnet-5-6${CTX}`,
   // No ${CTX}: the CLI rejects the long-context beta header for Haiku under
   // subscription auth ("This authentication style is incompatible with the
   // long context beta header") — verified against the installed CLI (2.1.233),
@@ -412,7 +413,7 @@ export function spawnPicks({ model, effort, kind, provider } = {}) {
     // With a PROVIDER PROFILE the TIER ALIAS is what `--model` gets, not the
     // resolved Anthropic ID. The profile's `ANTHROPIC_DEFAULT_<TIER>_MODEL` is
     // what maps the tier to the backend's own model, and Claude Code consults it
-    // only for an alias — hand it `claude-sonnet-5[1m]` and it sends THAT model
+    // only for an alias — hand it `claude-sonnet-5-6[1m]` and it sends THAT model
     // name to the gateway, i.e. asks a DeepSeek profile for Anthropic's Sonnet
     // (which OpenRouter would happily serve, and bill). The picker is unchanged
     // either way: it still chooses the TIER, which is all it ever meant.
